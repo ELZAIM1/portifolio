@@ -806,6 +806,13 @@
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
+<link rel="stylesheet" href="comic.css">
+<style>
+.comic-subtitle{font-family:'Bangers',Impact,sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.1;color:#191b22;margin:12px 0 20px;letter-spacing:.035em}
+.comic-subtitle .accent{color:#c52c35}
+.case-stack.tags{display:flex;flex-wrap:wrap;margin:12px 0;line-height:1.4}
+.photo-frame::after{content:'BAM!';position:absolute;z-index:2;right:-22px;bottom:-12px;background:#ffcf40;color:#191b22;border:3px solid #191b22;box-shadow:3px 3px #191b22;font:30px 'Bangers',Impact,sans-serif;padding:4px 12px;transform:rotate(-12deg)}
+</style>
 </head>
 <body>
 
@@ -814,7 +821,7 @@
 
 <nav>
   <div class="wrap">
-    <div class="nav-mark">ADHAM<span>.</span>AI</div>
+    <a class="nav-mark" href="#" style="text-decoration:none">ADHAM<span>!</span> AI</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -830,9 +837,9 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="hero-eyebrow mono">AI &amp; Data Science Engineer · Machine Learning</div>
-      <h1>ADHAM IBRAHIM </h1>
-      <h1>Turning raw data into <span class="accent">decisions worth trusting.</span></h1>
+      <div class="hero-eyebrow mono">ISSUE #01 · PORTFOLIO</div>
+      <h1>ADHAM IBRAHIM</h1>
+      <p class="comic-subtitle">Turning raw data into <span class="accent">decisions worth trusting!</span></p>
       <p class="usp">I don't just train a model and hand over a metric. I ship it: a working API, a monitored pipeline, a deployed interface someone can actually click on — and I can explain exactly why it decided what it decided.</p>
       <p class="lede">I'm Adham Ibrahim Ahmed, a Data Science student and aspiring Machine Learning Engineer, building classifiers, dashboards, and end-to-end applications that turn messy data into something a team can actually use.</p>
       <div class="hero-cta">
@@ -847,7 +854,7 @@
         <div class="photo-ring"></div>
         <img src="data:image/jpeg;base64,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" alt="Portrait of Adham Ibrahim Ahmed">
       </div>
-      <div class="photo-caption mono">Alexandria, Egypt</div>
+      <div class="photo-caption mono">ORIGIN STORY · Alexandria, Egypt</div>
     </div>
   </div>
 </header>
@@ -1039,7 +1046,7 @@
     <!-- <div class="case">
       <div class="case-meta">
         <h3>Email Spam Classifier</h3>
-        <div class="case-stack">TF-IDF<br>Logistic Regression<br>Enron / TREC datasets</div>
+        <div class="case-stack tags"><span class="tag">TF-IDF</span><span class="tag">Logistic Regression</span><span class="tag">Enron / TREC datasets</span></div>
         <a href="https://github.com/ELZAIM1" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-block;">
           <span>View Project →</span>
         </a>
@@ -1054,7 +1061,7 @@
     <div class="case">
       <div class="case-meta">
         <h3>Medical Condition Prediction API</h3>
-        <div class="case-stack">Python<br>FastAPI<br>SQLAlchemy · Docker</div>
+        <div class="case-stack tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy · Docker</span></div>
         <a href="https://github.com/ELZAIM1/logistic_regersseoin_model" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-block;">
           <span>View Project →</span>
         </a>
@@ -1069,7 +1076,7 @@
     <div class="case">
       <div class="case-meta">
         <h3>Student Performance Prediction</h3>
-        <div class="case-stack">Python<br>scikit-learn<br>Pandas · Matplotlib/Seaborn</div>
+        <div class="case-stack tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas · Matplotlib/Seaborn</span></div>
         <a href="https://github.com/ELZAIM1/multiple_linear_regression/blob/main/multiple_linear_regression.ipynb" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-block;">
           <span>View Project →</span>
         </a>
@@ -1088,7 +1095,7 @@
     <div class="case">
       <div class="case-meta">
         <h3>Customer Segmentation</h3>
-        <div class="case-stack">Python<br>K-Means<br>Data Visualization</div>
+        <div class="case-stack tags"><span class="tag">Python</span><span class="tag">K-Means</span><span class="tag">Data Visualization</span></div>
         <a href="https://github.com/ELZAIM1/Diabetes-Risk-Predictor" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-block;">
           <span>View Project →</span>
         </a>
@@ -1103,7 +1110,7 @@
     <div class="case">
       <div class="case-meta">
         <h3>Diabetes Risk Predictor</h3>
-        <div class="case-stack">Python<br>FastAPI · Docker<br>SQLAlchemy · Streamlit</div>
+        <div class="case-stack tags"><span class="tag">Python</span><span class="tag">FastAPI · Docker</span><span class="tag">SQLAlchemy · Streamlit</span></div>
         <a href="https://github.com/ELZAIM1" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-block;">
           <span>View Project →</span>
         </a>
@@ -1182,7 +1189,7 @@
 </footer>
 
 <!-- ============ Ask AI widget ============ -->
-<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel">Ask my AI ✦</button>
+<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel">Ask my AI !</button>
 
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ask about Adham">
   <div class="chat-head">
