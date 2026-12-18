@@ -813,6 +813,28 @@
 .case-stack.tags{display:flex;flex-wrap:wrap;margin:12px 0;line-height:1.4}
 .photo-frame::after{content:'BAM!';position:absolute;z-index:2;right:-22px;bottom:-12px;background:#ffcf40;color:#191b22;border:3px solid #191b22;box-shadow:3px 3px #191b22;font:30px 'Bangers',Impact,sans-serif;padding:4px 12px;transform:rotate(-12deg)}
 </style>
+<script>
+try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}
+</script>
+<style>
+.theme-toggle{cursor:pointer;background:#fff8e8;color:#191b22;border:2px solid #191b22;box-shadow:3px 3px #191b22;padding:6px 12px;font:18px 'Bangers',Impact,sans-serif;white-space:nowrap}
+.theme-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px #191b22}
+html[data-theme="dark"]{color-scheme:dark;--void:#171923;--panel:#262938;--paper:#fff2d6;--dim:#c4c5d4;--line:#8f91a5;--cyan:#82caff;--pink:#ff8589;--violet:#c2a5ff}
+html[data-theme="dark"] body{background:#171923;color:#fff2d6}
+html[data-theme="dark"] .grid-overlay{background-image:radial-gradient(#77758b 1px,transparent 1.5px);opacity:.25}
+html[data-theme="dark"] nav,html[data-theme="dark"] .hero,html[data-theme="dark"] .contact{background:#282a3b;color:#fff2d6;border-color:#9291a7}
+html[data-theme="dark"] .hero{background:radial-gradient(#414357 1.5px,transparent 1.8px) 0 0/10px 10px,#282a3b}
+html[data-theme="dark"] .hero .wrap>div:first-child,html[data-theme="dark"] .usp-block,html[data-theme="dark"] .interests-block,html[data-theme="dark"] .skill-group,html[data-theme="dark"] .service-card,html[data-theme="dark"] .cert-card,html[data-theme="dark"] .additional-edu .item,html[data-theme="dark"] .edu-block,html[data-theme="dark"] .tl-item,html[data-theme="dark"] .case,html[data-theme="dark"] .chat-panel{background:#262938;color:#fff2d6;border-color:#9291a7;box-shadow:5px 5px #0d0e15}
+html[data-theme="dark"] section:nth-of-type(even){background-color:#202331}
+html[data-theme="dark"] section,html[data-theme="dark"] .tl-item,html[data-theme="dark"] .case{border-color:#9291a7}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .comic-subtitle,html[data-theme="dark"] .section-body h2,html[data-theme="dark"] .contact h2,html[data-theme="dark"] .nav-mark,html[data-theme="dark"] .nav-links a,html[data-theme="dark"] .hero p.lede,html[data-theme="dark"] .about-body p,html[data-theme="dark"] .usp-block p,html[data-theme="dark"] .service-card p,html[data-theme="dark"] .service-card li,html[data-theme="dark"] .tl-content p,html[data-theme="dark"] .tl-content ul,html[data-theme="dark"] .case-body p,html[data-theme="dark"] .cert-card>p,html[data-theme="dark"] .interests-block p,html[data-theme="dark"] .contact p.lede,html[data-theme="dark"] .contact-info,html[data-theme="dark"] .tl-content .role,html[data-theme="dark"] .tl-date,html[data-theme="dark"] .cert-meta,html[data-theme="dark"] .edu-meta,html[data-theme="dark"] .usp-block h3,html[data-theme="dark"] .skill-group h3,html[data-theme="dark"] .case-stack,html[data-theme="dark"] .interests-block h3{color:#fff2d6;text-shadow:none}
+html[data-theme="dark"] .hero p.usp{background:#353347;color:#fff2d6;border-color:#9291a7}
+html[data-theme="dark"] .btn-ghost,html[data-theme="dark"] .theme-toggle,html[data-theme="dark"] .photo-caption,html[data-theme="dark"] .chat-msg.bot{background:#35384b;color:#fff2d6;border-color:#9291a7}
+html[data-theme="dark"] .nav-links a:hover,html[data-theme="dark"] .nav-links a:focus-visible{background:#35384b}
+html[data-theme="dark"] .comic-subtitle .accent{color:#ff8589}
+html[data-theme="dark"] .chat-msg{color:#191b22}
+html[data-theme="dark"] .chat-msg.bot{color:#fff2d6}
+</style>
 </head>
 <body>
 
@@ -831,6 +853,7 @@
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">☾ Dark mode</button>
   </div>
 </nav>
 
@@ -1209,6 +1232,23 @@
 </div>
 
 <script>
+  (function () {
+    const button = document.getElementById('themeToggle');
+    function update() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      button.textContent = dark ? '☀ Bright mode' : '☾ Dark mode';
+      button.setAttribute('aria-label', dark ? 'Switch to bright mode' : 'Switch to dark mode');
+      button.setAttribute('aria-pressed', String(dark));
+    }
+    button.addEventListener('click', function () {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      if (dark) document.documentElement.dataset.theme = 'dark';
+      else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'bright'); } catch (_) {}
+      update();
+    });
+    update();
+  })();
   // Single orchestrated reveal-on-scroll for each section
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
